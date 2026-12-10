@@ -14,7 +14,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata = {
-	metadataBase: new URL('https://st-croix-electric.vercel.app/'),
+	metadataBase: new URL('https://stcroixelectricinc.com'),
 	title: {
 		default: 'St. Croix Electric',
 		template: `%s | St. Croix Electric inc. `,

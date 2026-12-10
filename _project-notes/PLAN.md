@@ -11,7 +11,7 @@ Rules for every phase:
 | # | Phase | Branch | Size | Status |
 |---|---|---|---|---|
 | 0 | Audit + plan (Session 1) | none | | ✅ Done 2026-12-10 |
-| 1 | [Node 24 + legal pages + footer links](phases/phase-01-node-and-legal-pages.md) | `phase-01-node-legal` | Small: 1 new file, 4 edits (incl. tel: fix) | 🟨 Pushed 2026-12-10. The first Preview failed (Vercel was still on Node 20.x); Jordan fixed the setting to 24.x and redeployed. Jordan **approved the Preview** 2026-12-10 → merged to `master` (production). |
+| 1 | [Node 24 + legal pages + footer links](phases/phase-01-node-and-legal-pages.md) | `phase-01-node-legal` | Small: 1 new file, 4 edits (incl. tel: fix) | ✅ Done 2026-12-10. Merged to `master` (production). After Jordan's Vercel domain change (Q9), `check-live.sh` passes on both bare domains. |
 | 2 | [Remove Jobber quote form + new Contact page + dead form API](phases/phase-02-remove-quote-form.md) | `phase-02-remove-quote-form` | Small: ~4 edits, 3 deletions, 2 dep removals | ⬜ Ideally today, right after Phase 1 is live |
 | 3 | [Deferred cleanup (Sanity leftovers, dead code)](phases/phase-03-deferred-cleanup.md) | `phase-03-cleanup` | Small | ⏸ **Not approved.** Only if the rebuild is delayed and Jordan asks. |
 

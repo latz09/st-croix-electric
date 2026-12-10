@@ -65,4 +65,23 @@ Keep `PageContainer`, `Heading`, `SubHeading` and the existing "Reach Out Direct
 Revert the merge commit or use Vercel Instant Rollback.
 
 ## Handoff
-*(fill in when done)*
+**2026-12-10 (Session 3).** Branch `phase-02-remove-quote-form` from `master` @ `c44275b`. First commit = the uncommitted Phase 1 notes (Jordan asked for them on this branch, not on master).
+
+Done (inventory rows #2–#8, plus the extras Jordan added):
+- `RequestQuoteNow.js`: Jobber button, commented-out `/contact-us` block and unused `Link` import removed. Only call + email icons remain (icon row widened `w-1/2` → `w-full`; added `aria-label`s since the links are icon-only). Email → `office@stcroixelectricinc.com`. Component name kept (renaming = churn).
+- `contact-us/page.js`: heading "Contact Us", the proposed one-liner, tel + mailto links (office@), metadata description "Call or email St. Croix Electric.", `FillOutFormButton` + `ParagraphLarge` imports removed.
+- `layout.js`: `metadataBase` → `new URL('https://stcroixelectricinc.com')`. Built `og:image` is now `https://stcroixelectricinc.com/opengraph-image.jpg?…`.
+- `ModalOverlay.js`: unused `QuoteModalOverlay` export removed.
+- `privacy-policy/page.js`: removed the `{' '}` before the period in the "Contact Us" line (now renders `…office@stcroixelectricinc.com</a>.`). No Zoom paragraph touched.
+- Deleted `FillOutFormButton.js`, `pages/api/submitContactForm.js`, `utils/nodemailer/transporter.js` (and their now-empty folders `jobber-form-embed/`, `pages/`, `utils/nodemailer/`).
+- `npm uninstall nodemailer multiparty`: `package.json` −2 lines, lockfile deletions only (no other package changed).
+
+"Request a Quote" CTAs verified: service pages ×2 (`ServicePageLayout.js` L44, L89) → `/contact-us`; home hero "Get Started Now" (`LandingHero.js`) → `/contact-us`; nav/footer "Contact Us" → `/contact-us`. The bottom bar has no quote button any more. No CTA opens anything.
+
+Verified locally (Node 26):
+- Step 3 grep: zero hits for `FillOutFormButton|jobber|clienthub|cloudfront|QuoteModal|submitContactForm|nodemailer|multiparty`. No `<form>/<input>/<textarea>` in `app`. No `tel:+61`. No `gmail` in `app`/`data`.
+- `npm run build` passes; the route list no longer has `/api/submitContactForm`.
+- No `getjobber`/`clienthub`/`d3ey4dbjkt2f6s`/`865b975f` anywhere in `.next/server` or `.next/static`.
+- `next start` + `bash _project-notes/check-live.sh http://localhost:3456`: **ALL CHECKS PASSED**. `POST /api/submitContactForm` → 404.
+
+Next: Jordan checks the Preview → go → merge to `master` → Jordan runs `check-live.sh` → Jordan removes/revokes env vars (list in this file and in OPEN-ITEMS → Security).
