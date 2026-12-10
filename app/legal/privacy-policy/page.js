@@ -125,7 +125,7 @@ const PrivacyPolicy = () => {
 					>
 						{' '}
 						{contactEmail}
-					</a>{' '}
+					</a>
 					.
 				</p>
 			</div>
