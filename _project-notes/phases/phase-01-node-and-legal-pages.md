@@ -129,4 +129,10 @@ Verified locally:
 **Preview deploy of `4ad0101` FAILED** (Vercel commit status `failure`, deployment `dpl_G4CYq99W8xp5Hg1rvPgXkAzHMgGr`). The cause is unknown: Claude can't read the log (the Vercel CLI isn't logged in on this machine; there's no `gh`). The local build is clean on Node 24 and 26, so suspect the Vercel side (the Node setting not saved, a block on the vulnerable Next version, or env/settings). Next step: Jordan reads the build log.
 **Cause found by Jordan:** the Vercel project was still on Node 20.x (the 24.x setting hadn't saved). Not a code issue; **no Next bump.** Jordan set 24.x and redeployed the Preview. Holding until Jordan reports back.
 
+**Production (2026-12-10):** Jordan approved the Preview → fast-forwarded `master` to `c44275b` → Vercel production deploy `success`.
+`check-live.sh` results:
+- `https://stcroixelectricinc.com/...` and `https://saintcroixelectric.com/...` (bare domains): **308 → the `www.` host** for every path. This is a Vercel domain setting (Jordan's call; not touched). See OPEN-ITEMS.
+- `https://www.stcroixelectricinc.com` and `https://www.saintcroixelectric.com`: **ALL CHECKS PASSED.** Both legal pages return 200 with no redirect and contain every verbatim string; both homepages link to both legal pages.
+- The live `/contact-us` has only `tel:+16124309156` (×3: contact link, bottom bar, and a third occurrence in the page payload).
+
 Left for Jordan: verify the Preview (build log shows Node 24.x; wording of the ToS) → say go → merge to `master` → run `bash _project-notes/check-live.sh`. If Vercel refuses the deploy because of the Next version, bump to `next@14.2.35` + `eslint-config-next@14.2.35` (DECISIONS).
