@@ -126,4 +126,7 @@ Verified locally:
 - Note: raw HTML contains each string **twice** (visible `<p>` + Next's RSC `<script>` payload). That is normal and harmless for a substring check.
 - Not done: no visual browser check. Jordan eyeballs the Preview.
 
+**Preview deploy of `4ad0101` FAILED** (Vercel commit status `failure`, deployment `dpl_G4CYq99W8xp5Hg1rvPgXkAzHMgGr`). The cause is unknown: Claude can't read the log (the Vercel CLI isn't logged in on this machine; there's no `gh`). The local build is clean on Node 24 and 26, so suspect the Vercel side (the Node setting not saved, a block on the vulnerable Next version, or env/settings). Next step: Jordan reads the build log.
+**Cause found by Jordan:** the Vercel project was still on Node 20.x (the 24.x setting hadn't saved). Not a code issue; **no Next bump.** Jordan set 24.x and redeployed the Preview. Holding until Jordan reports back.
+
 Left for Jordan: verify the Preview (build log shows Node 24.x; wording of the ToS) → say go → merge to `master` → run `bash _project-notes/check-live.sh`. If Vercel refuses the deploy because of the Next version, bump to `next@14.2.35` + `eslint-config-next@14.2.35` (DECISIONS).

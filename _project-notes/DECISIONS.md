@@ -18,3 +18,4 @@ Newest at the bottom. Format: date: decision, then why.
 - **2026-12-10: Every Zoom-required paragraph renders as one plain text string with no inline elements** (no links, `<strong>` or other markup inside it). The email in the ToS verbatim paragraph is **not** linked; a mailto link may only appear on a separate line.
 - **2026-12-10: Phase 2 answers (Q5–Q7):** keep the bottom bar with only the call + email icons; switch its email to office@; keep the "Request a Quote" labels as long as every one points to `/contact-us` or the tel link and nothing opens the Jobber embed. **Also in Phase 2:** set `metadataBase` to `https://stcroixelectricinc.com`.
 - **2026-12-10: Phase 3 is not approved.**
+- **2026-12-10: No Next bump after the failed Preview.** It failed because the Vercel Node setting was still 20.x (the change hadn't saved), not because of the Next version. Jordan set 24.x and redeployed. Lesson: after changing Vercel's Node version, confirm it in the build log.
