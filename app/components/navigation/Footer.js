@@ -29,9 +29,11 @@ const CopyRight = () => {
 
 	return (
 		<div className='text-center py-12 mt-2 px-2  grid gap-3 text-dark'>
-			<Link href='/legal/privacy-policy'>
-				<span className='text-xs font-semibold'>Privacy Policy</span>
-			</Link>
+			<div className='flex justify-center gap-2 text-xs font-semibold'>
+				<Link href='/legal/privacy-policy'>Privacy Policy</Link>
+				<span aria-hidden='true'>|</span>
+				<Link href='/legal/terms-of-service'>Terms of Service</Link>
+			</div>
 			<a
 				href='https://www.latzwebdesign.com'
 				target='_blank'

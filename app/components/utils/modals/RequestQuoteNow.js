@@ -18,7 +18,7 @@ const RequestQuoteNow = () => {
 					<FillOutFormButton title='Request Quote' className='bg-secondary px-6 lg:px-12 text-dark font-bold  text-center py-2 rounded-full w-full' />
 					
 					<div className='w-1/2 flex justify-around text-3xl'>
-						<a href='tel:+6124309156' className='flex items-center gap-2'>
+						<a href='tel:+16124309156' className='flex items-center gap-2'>
 							<FiPhone className='text-secondary' />
 						</a>
 						<a

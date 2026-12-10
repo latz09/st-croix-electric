@@ -1,7 +1,19 @@
 // Variables to be updated for each client
 const businessName = "St Croix Electric";
-const contactEmail = 'stcroixelectricinc@gmail.com';
-const effectiveDate = 'September 20, 2024';
+const contactEmail = 'office@stcroixelectricinc.com';
+const effectiveDate = 'December 10, 2026';
+
+// Zoom SMS verification text: VERBATIM. Do not edit, interpolate or add markup inside.
+const SMS_USE =
+	'St. Croix Electric uses SMS messaging for customer service, appointment scheduling, estimates, invoices, and project communications. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for assistance.';
+const SMS_OPT_IN_NOT_SHARED =
+	'Mobile opt-in information, including phone numbers and SMS consent, will not be shared with third parties for marketing purposes. We use it only to send the messages you asked for.';
+const SMS_NO_THIRD_PARTY =
+	'No mobile information will be shared with third parties/affiliates for marketing/promotional purposes. All other categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.';
+
+export const metadata = {
+	title: 'Privacy Policy',
+};
 
 const PrivacyPolicy = () => {
 	return (
@@ -70,6 +82,11 @@ const PrivacyPolicy = () => {
 					regarding visitors and users with our business partners, trusted
 					affiliates, and advertisers for the purposes outlined above.
 				</p>
+
+				<h2 className='text-xl font-semibold mb-2'>SMS / Text Messaging</h2>
+				<p className='mb-4'>{SMS_USE}</p>
+				<p className='mb-4'>{SMS_OPT_IN_NOT_SHARED}</p>
+				<p className='mb-4'>{SMS_NO_THIRD_PARTY}</p>
 
 				<h2 className='text-xl font-semibold mb-2'>Security</h2>
 				<p className='mb-4'>

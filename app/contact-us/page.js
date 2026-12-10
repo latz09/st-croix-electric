@@ -36,7 +36,7 @@ const ContactUsPage = async () => {
 						<div>
 							<div className='mt-4 space-y-4 grid place-items-center'>
 								<a
-									href={`tel:+6124309156`}
+									href={`tel:+16124309156`}
 									className='flex items-center hover:underline'
 								>
 									<FiPhone className='h-6 w-6 text-dark mr-3' />
